@@ -17,6 +17,7 @@ P = {
  'mail': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
  'link': '<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
  'arrow': '<path d="M5 12h14M13 6l6 6-6 6"/>',
+ 'people': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>',
  'sec_work': '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
  'sec_edu': '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v5"/>',
  'sec_skill': '<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a3 3 0 0 0-3-1z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',
@@ -267,6 +268,13 @@ home = f'''<div class="wrap">
 <div class="papers three">{FEATURED}</div>
 </section>
 
+<section aria-labelledby="grp-title" style="margin:8px 0 28px">
+<h2 class="section-title brand-title" id="grp-title" style="margin-bottom:16px">{ic('people')}My research group</h2>
+<a class="grp-card" href="https://researchteam.episabbir.ca" target="_blank" rel="noopener">
+<span class="grp-img"><img src="images/group-card.jpg?v=3" alt="" width="480" height="480" loading="lazy"></span>
+<span class="grp-txt"><strong>Population Health Equity and Epidemiology Research Group</strong><span class="grp-tag">To turn existing population data into meaningful evidence that helps ensure health equity for all.</span><span class="grp-go">Visit the group {ic('ext')}</span></span></a>
+</section>
+
 <section aria-label="Facebook">
 <a class="fb-strip" href="{fb_page}">
 <span class="logo fb-logo"><svg class="fb-ic" viewBox="0 0 48 48" aria-hidden="true"><circle class="fb-c" cx="24" cy="24" r="22.5"/><path class="fb-f" d="M26.6 46.4V28.6h5.6l.85-6.6h-6.45v-4.2c0-1.9.53-3.2 3.25-3.2h3.45V8.7a46 46 0 0 0-5.03-.26c-4.98 0-8.39 3.04-8.39 8.62V22H14.2v6.6h5.68v17.8z"/></svg></span>
@@ -505,6 +513,7 @@ research = f'''<div class="wrap">
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:12px">
 <a class="scholar-btn" href="https://scholar.google.com/citations?user=Qf_XbP8AAAAJ&amp;hl=en" target="_blank" rel="noopener"><img src="images/logos/google-scholar.png" alt="Google Scholar"><span>View my profile {ic('ext')}</span></a>
+<a class="grp-btn" href="https://researchteam.episabbir.ca" target="_blank" rel="noopener"><span class="grp-dot" aria-hidden="true"></span><span>My research group {ic('ext')}</span></a>
 </div>
 </div>
 </section>
