@@ -554,3 +554,5 @@ button,input,select,textarea{font-family:inherit}
 .fb-ic .fb-f{fill:#000;transition:fill .2s ease}
 .fb-strip:hover .fb-c,.fb-strip:focus-visible .fb-c{fill:#1877F2;stroke:#1877F2}
 .fb-strip:hover .fb-f,.fb-strip:focus-visible .fb-f{fill:#fff}
+/* 2026-12-01: phone fix, Work card labels no longer push past the card edge */
+.tile-top .edu-logo{flex:0 1 240px;min-width:0;width:auto}
