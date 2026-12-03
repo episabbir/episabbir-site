@@ -508,7 +508,7 @@ research = f'''<div class="wrap">
 <div class="stats">
 <div class="stat"><b>38</b><span>peer-reviewed publications</span></div>
 <div class="stat"><b>25</b><span>as lead author</span></div>
-<div class="stat"><b>600+</b><span>citations</span></div>
+<div class="stat"><b>625+</b><span>citations</span></div>
 <div class="stat"><b>16</b><span>h-index</span></div>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:12px">
