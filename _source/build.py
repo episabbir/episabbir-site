@@ -66,7 +66,7 @@ PERSON_LD = """<script type="application/ld+json">
 
 # ---------- shared parts ----------
 NAV = [('index.html', 'Home'), ('about.html', 'About me'), ('research.html', 'My Research'),
-       ('blog.html', 'Blog'), ('work.html', 'Want to work with me?')]  # Gallery hidden from menu Nov 7, 2026 (no photos); re-add ('gallery.html', 'Gallery') to bring it back
+       ('blog.html', 'Blog'), ('learn.html', 'Learn'), ('work.html', 'Want to work with me?')]  # Gallery hidden from menu Nov 7, 2026 (no photos); re-add ('gallery.html', 'Gallery') to bring it back
 
 def nav(current):
     items = []
@@ -185,10 +185,19 @@ def page(title, desc, current, body, script='', og_img='images/og-card.png', pat
 
 # ---------- BLOG DATA (newest first; first = featured) ----------
 from blog_posts import POSTS
+from epi101_posts import EPI101, DATE as EPI_DATE
+EPI_POSTS = [dict(slug=f"epidemiology-101-day-{e['day']}-" + re.sub(r'[^a-z0-9]+', '-', e['topic'].lower().replace('₀','0')).strip('-'),
+                  theme='Epidemiology 101', day=e['day'], topic=e['topic'],
+                  title=f"Day {e['day']}: {e['topic']}", subtitle='Epidemiology 101 practice problem',
+                  summary=e['summary'], read='Takes 2 minutes to solve', date=EPI_DATE,
+                  image=f"epi101-day{e['day']:02d}.jpg",
+                  image_alt=f"Epidemiology 101, Day {e['day']}: {e['topic']}. Practice problem with answer.",
+                  body=e['body'], sources=[]) for e in EPI101]
 BLOG_CATS = ['Global health hot topics', 'Reading health data', 'Public health essentials', 'Careers and higher study']
 THEME_STYLE = {'Global health hot topics': ('pill-t1', '#fbefd2', '#6b4e0e'),
                'Reading health data': ('pill-t2', '#e1ecf7', '#1f4e79'),
                'Public health essentials': ('pill-t3', '#dff1ee', '#0b5a54'),
+               'Epidemiology 101': ('pill-t3', '#dff1ee', '#0b5a54'),
                'Careers and higher study': ('pill-t4', '#ece6f6', '#4b3b78')}
 os.makedirs(f'{OUT}/images/blog', exist_ok=True)
 def post_url(p): return f"post-{p['slug']}.html"
@@ -570,6 +579,8 @@ fpill = THEME_STYLE[feat['theme']][0]
 blog_cat_btns = '<button type="button" aria-pressed="true" data-c="all">All posts</button>' + ''.join(
     f'<button type="button" aria-pressed="false" data-c="{E(c)}">{E(c)}</button>' for c in BLOG_CATS)
 blog_cards = ''.join(post_card(p, 'blog-card') for p in POSTS)
+
+epi_tiles = ''.join(f'<li><a href="{post_url(e)}"><span class="epi-day">Day {e["day"]}</span><span class="epi-topic">{E(e["topic"])}</span></a></li>' for e in EPI_POSTS)
 blog = f'''<div class="wrap">
 <section class="summary" aria-labelledby="blog-title">
 <div class="summary-text">
@@ -593,12 +604,15 @@ blog = f'''<div class="wrap">
 </a>
 </section>
 
+
+
 <section class="section" style="padding-top:0" aria-labelledby="all-posts-title">
 <h2 class="section-title" id="all-posts-title">All posts</h2>
 <div class="filters blog-filters" role="group" aria-label="Filter posts by theme">{blog_cat_btns}</div>
 <p class="empty-note" id="emptyNote" hidden>No posts in this theme yet. Coming soon.</p>
 <div class="grid">{blog_cards}</div>
 </section>
+
 </div>'''
 blog_js = '''<script>
 (function(){
@@ -614,12 +628,16 @@ blog_js = '''<script>
 open(f'{OUT}/blog.html', 'w').write(page('Blog | Md Sabbir Ahmed', 'Public health explained in plain language: health news, how to read health numbers, and career tips, written by epidemiologist Md Sabbir Ahmed.', 'Blog', blog, blog_js, path='blog'))
 
 # ---------- ONE PAGE PER POST ----------
+def _rich(t):
+    return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', E(t))
 def body_html(blocks):
     out = []
     for kind, val in blocks:
         if kind == 'h': out.append(f'<h2>{E(val)}</h2>')
-        elif kind == 'p': out.append(f'<p>{E(val)}</p>')
-        elif kind == 'ul': out.append('<ul>' + ''.join(f'<li>{E(i)}</li>' for i in val) + '</ul>')
+        elif kind == 'p': out.append(f'<p>{_rich(val)}</p>')
+        elif kind == 'formula': out.append(f'<p class="formula">{E(val)}</p>')
+        elif kind == 'answer': out.append('<p class="epi-try">Try it yourself first, then check your answer.</p><details class="answer"><summary><span class="show">Show answer</span><span class="hide">Hide answer</span></summary><div class="answer-body">' + body_html(val) + '</div></details>')
+        elif kind == 'ul': out.append('<ul>' + ''.join(f'<li>{_rich(i)}</li>' for i in val) + '</ul>')
         elif kind == 'table':
             hd, rows = val
             out.append('<div class="post-table-wrap"><table class="post-table"><thead><tr>' + ''.join(f'<th>{E(c)}</th>' for c in hd) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<{"th scope=row" if j==0 else "td"}>{E(c)}</{"th" if j==0 else "td"}>' for j,c in enumerate(r)) + '</tr>' for r in rows) + '</tbody></table></div>')
@@ -648,6 +666,65 @@ for i, p in enumerate(POSTS):
 {('<section class="section" aria-labelledby="more-title"><h2 class="section-title" id="more-title">More posts</h2><div class="grid">' + more + '</div></section>') if more else ''}
 </div>'''
     open(f'{OUT}/{post_url(p)}', 'w').write(page(f"{p['title']} | Md Sabbir Ahmed", p['summary'], 'Blog', art, og_img=_share_img(p['image'], p.get('share_pad', False)), path=post_url(p)[:-5]))
+
+# ---------- EPIDEMIOLOGY 101 PRACTICE PROBLEMS (one page per day) ----------
+for i, p in enumerate(EPI_POSTS):
+    prev_p = EPI_POSTS[i-1] if i > 0 else None
+    next_p = EPI_POSTS[i+1] if i + 1 < len(EPI_POSTS) else None
+    nav_html = '<nav class="series-nav" aria-label="Epidemiology 101 days">'
+    nav_html += (f'<a class="sn-prev" href="{post_url(prev_p)}"><span class="sn-lab">Previous</span><span>Day {prev_p["day"]}: {E(prev_p["topic"])}</span></a>' if prev_p else '<span></span>')
+    nav_html += (f'<a class="sn-next" href="{post_url(next_p)}"><span class="sn-lab">Next</span><span>Day {next_p["day"]}: {E(next_p["topic"])}</span></a>' if next_p else '<span></span>')
+    nav_html += '</nav><p class="sn-all"><a href="epidemiology-101.html">See all Epidemiology 101 problems</a></p>'
+    art = f'''<div class="wrap">
+<article class="post epi-post" aria-labelledby="post-title">
+<a class="back" href="epidemiology-101.html">{ic('arrow')}<span>All Epidemiology 101 problems</span></a>
+<span class="brand-kicker brand-title">{ic('stopwatch')}2-Minute Public Health</span>
+<span class="pill pill-t3">Epidemiology 101</span>
+<h1 id="post-title">{E(p['title'])}</h1>
+<p class="post-subtitle">{E(p['subtitle'])}</p>
+<p class="meta-line">By Md Sabbir Ahmed · {E(p['date'])} · {E(p['read'])}</p>
+{post_img(p, 'post-hero')}
+<div class="post-body">
+{body_html(p['body'])}
+</div>
+{nav_html}
+</article>
+</div>'''
+    open(f'{OUT}/{post_url(p)}', 'w').write(page(f"Epidemiology 101, Day {p['day']}: {p['topic']} | Md Sabbir Ahmed", p['summary'], 'Learn', art, og_img=_share_img(p['image']), path=post_url(p)[:-5]))
+
+# ---------- EPIDEMIOLOGY 101 LANDING PAGE ----------
+epi_page = f'''<div class="wrap">
+<section class="summary" aria-labelledby="epi-page-title">
+<div class="summary-text">
+<a class="back" href="learn.html">{ic('arrow')}<span>Back to Learn</span></a>
+<span class="brand-kicker">Practice problems</span>
+<h1 id="epi-page-title">Epidemiology 101</h1>
+<p>{len(EPI_POSTS)} short problems to practise the core calculations in epidemiology. Each one has a hint and a worked answer. Try it yourself first, then check.</p>
+</div>
+</section>
+<section class="section" aria-label="All problems">
+<ol class="epi-grid">{epi_tiles}</ol>
+</section>
+</div>'''
+open(f'{OUT}/epidemiology-101.html', 'w').write(page('Epidemiology 101: practice problems with answers | Md Sabbir Ahmed', f'{len(EPI_POSTS)} short epidemiology practice problems with worked answers: incidence, prevalence, risk and odds ratios, test accuracy, mortality rates and more.', 'Learn', epi_page, og_img=_share_img('epi101-cover.jpg'), path='epidemiology-101'))
+
+# ---------- LEARN ----------
+learn_page = f'''<div class="wrap">
+<section class="summary" aria-labelledby="learn-title">
+<div class="summary-text">
+<h1 id="learn-title">Learn</h1>
+<p>Free learning material for students and early-career researchers in public health. Practise the basics of epidemiology at your own pace.</p>
+</div>
+</section>
+<section class="section epi101" style="padding-top:8px" aria-label="Epidemiology 101 practice problems">
+<a class="epi-card" href="epidemiology-101.html">
+<span class="epi-card-img"><img src="images/blog/epi101-cover.jpg?v={VER}" alt="" width="1456" height="819" loading="lazy"></span>
+<span class="epi-card-txt"><span class="pill pill-t3">Practice problems</span><strong>Epidemiology 101</strong><span>{len(EPI_POSTS)} short problems on the core calculations in epidemiology, from incidence and prevalence to odds ratios and predictive values. Each one has a worked answer.</span><span class="epi-card-go">Start practising {ic('arrow')}</span></span>
+</a>
+</section>
+<p class="learn-soon">More learning material is on the way.</p>
+</div>'''
+open(f'{OUT}/learn.html', 'w').write(page('Learn epidemiology: free practice problems | Md Sabbir Ahmed', 'Free learning material for public health students: Epidemiology 101 practice problems with worked answers, by epidemiologist Md Sabbir Ahmed.', 'Learn', learn_page, og_img=_share_img('epi101-cover.jpg'), path='learn'))
 
 # ---------- WORK WITH ME ----------
 MAIL = 'mailto:sabbir.epidemiologist@gmail.com'

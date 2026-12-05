@@ -570,3 +570,74 @@ button,input,select,textarea{font-family:inherit}
 @media(max-width:700px){.grp-card{flex-direction:column}.grp-img{flex:none;height:180px}}
 .grp-img{background:#f3effc}.grp-img img{object-fit:contain}
 .grp-img{flex:0 0 230px}@media(max-width:700px){.grp-img{height:auto;aspect-ratio:1;max-height:300px}}
+
+/* 2026-12-04: Epidemiology 101 practice problems */
+.post-body .formula{font-family:'TeX Gyre Pagella','Palatino Linotype',Palatino,Georgia,serif;background:#f3f3f3;border-left:4px solid #0f766e;border-radius:6px;padding:10px 14px;margin:0 0 14px}
+.epi-try{font-style:italic;margin-top:22px!important}
+.answer{margin:6px 0 18px;border:1.5px solid #0f766e;border-radius:12px;background:#fff;overflow:hidden}
+.answer summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 16px;font-weight:700;color:#0b5a54;background:#dff1ee}
+.answer summary::-webkit-details-marker{display:none}
+.answer summary::before{content:"";width:9px;height:9px;border-right:2.5px solid #0b5a54;border-bottom:2.5px solid #0b5a54;transform:rotate(-45deg);transition:transform .2s;flex:none}
+.answer[open] summary::before{transform:rotate(45deg)}
+.answer .hide{display:none}.answer[open] .show{display:none}.answer[open] .hide{display:inline}
+.answer summary:focus-visible{outline:3px solid #f2b705;outline-offset:-3px}
+.answer-body{padding:14px 16px 4px}
+.epi-intro{margin:-6px 0 16px}
+.epi-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.epi-grid a{display:flex;flex-direction:column;gap:2px;height:100%;box-sizing:border-box;padding:12px 14px;background:#fff;border:1px solid #e4e4e4;border-left:4px solid #0f766e;border-radius:10px;color:#000;text-decoration:none;transition:box-shadow .2s,transform .2s}
+.epi-grid a:hover,.epi-grid a:focus-visible{box-shadow:0 8px 20px rgba(15,118,110,.12);transform:translateY(-1px)}
+.epi-day{font-size:14px;font-weight:700;color:#0b5a54;letter-spacing:.02em}
+.epi-topic{font:700 16.5px/1.3 'Lora',Georgia,serif}
+.series-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.series-nav a{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border:1px solid #e4e4e4;border-radius:12px;background:#fff;color:#000;text-decoration:none}
+.series-nav a:hover,.series-nav a:focus-visible{border-color:#0f766e}
+.sn-next{text-align:right}.sn-lab{font-size:14px;color:#0b5a54;font-weight:700}
+.sn-all{margin:14px 0 0;text-align:center}
+@media(max-width:600px){.series-nav{grid-template-columns:1fr}.sn-next{text-align:left}}
+#epidemiology-101{scroll-margin-top:90px}
+/* 2026-12-04: Epidemiology 101 list as a drop-down on the Blog page */
+.epi-drop summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:4px 0}
+.epi-drop summary::-webkit-details-marker{display:none}
+.epi-drop summary .section-title{margin:0}
+.epi-ar{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#dff1ee;color:#0b5a54;transition:transform .25s,background .2s}
+.epi-drop summary:hover .epi-ar{background:#0f766e;color:#fff}
+.epi-drop[open] .epi-ar{transform:rotate(180deg)}
+.epi-drop summary:focus-visible{outline:3px solid #f2b705;outline-offset:4px;border-radius:8px}
+.epi-drop[open] summary{margin-bottom:14px}
+.epi-closed-note{margin:6px 0 0}
+.epi-drop[open]+.epi-closed-note{display:none}
+/* 2026-12-04: Epidemiology 101 thumbnail card on the Blog */
+.epi-card{display:flex;align-items:stretch;background:#fff;border:1px solid #e4e4e4;border-left:5px solid #0f766e;border-radius:18px;overflow:hidden;color:#000;text-decoration:none;transition:box-shadow .25s,transform .25s}
+.epi-card:hover,.epi-card:focus-visible{box-shadow:0 12px 28px rgba(15,118,110,.14);transform:translateY(-2px)}
+.epi-card-img{flex:0 0 42%;background:#dff1ee}.epi-card-img img{display:block;width:100%;height:100%;object-fit:cover}
+.epi-card-txt{padding:22px 26px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.epi-card-txt .pill{align-self:flex-start}
+.epi-card-txt strong{font:700 26px/1.2 'Lora',Georgia,serif}
+.epi-card-go{margin-top:4px;font-weight:700;color:#0b5a54;display:inline-flex;align-items:center;gap:6px}
+.epi-card-go .icon{width:16px;height:16px;stroke:#0b5a54}
+@media(max-width:700px){.epi-card{flex-direction:column}.epi-card-img{flex:none}}
+.summary .back{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;text-decoration:none;margin-bottom:14px;color:#000}.summary .back .icon{transform:rotate(180deg)}.summary .back+.brand-kicker{display:block}
+.epi-card-img{display:flex;align-items:center}.epi-card-img img{height:auto;object-fit:contain}
+/* 2026-12-04: Epidemiology 101 card in navy and amber */
+.epi-card{border-left-color:#f4b942}.epi-card-img{background:#1d3557}
+.epi-card:hover,.epi-card:focus-visible{box-shadow:0 12px 28px rgba(29,53,87,.18)}
+.epi-card-txt .pill{background:#fdf1d6;color:#1d3557}
+.epi-card-go{color:#1d3557}.epi-card-go .icon{stroke:#1d3557}
+/* 2026-12-04: Epidemiology 101 in navy and amber everywhere; bigger card text */
+.epi-card-txt{gap:10px;padding:26px 30px}
+.epi-card-txt strong{font-size:30px}
+.epi-card-txt>span:not(.pill):not(.epi-card-go){font-size:18px;line-height:1.55}
+.epi-card-txt .pill{font-size:15px;padding:6px 14px}
+.epi-card-go{font-size:18px}
+.epi-grid a{border-left-color:#f4b942}
+.epi-grid a:hover,.epi-grid a:focus-visible{box-shadow:0 8px 20px rgba(29,53,87,.16);border-color:#1d3557;border-left-color:#f4b942}
+.epi-day{color:#1d3557}
+.epi-post .pill{background:#fdf1d6;color:#1d3557}
+.epi-post .post-body .formula{background:#f3f6fa;border-left-color:#f4b942}
+.epi-post .answer{border-color:#1d3557}
+.epi-post .answer summary{background:#1d3557;color:#fff}
+.epi-post .answer summary::before{border-color:#f4b942}
+.epi-post .series-nav a:hover,.epi-post .series-nav a:focus-visible{border-color:#1d3557}
+.epi-post .sn-lab{color:#1d3557}
+.epi-post .post-hero{background:#1d3557!important}
+.learn-soon{margin:8px 0 0;font-style:italic}
