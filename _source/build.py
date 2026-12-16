@@ -83,6 +83,10 @@ def nav(current):
 NAV_JS = """<script>
 (function(){var b=document.querySelector('.menu-toggle'),n=document.querySelector('.site-nav');
 if(b){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});}})();
+(function(){var h=document.querySelector('.hero')?0.45:0.3;if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var els=document.querySelectorAll('main>.wrap>section:not(:first-child),footer.contact');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px 15% 0px'});
+var k=0;els.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight){el.classList.add('rv-now');el.style.animationDelay=(h+0.1*k++)+'s';}else{el.classList.add('rv');io.observe(el);}});})();
 </script>"""
 
 def external_new_tab(html_text):

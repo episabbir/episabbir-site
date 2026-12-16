@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://episabbir.ca/learn">
 <link rel="canonical" href="https://episabbir.ca/learn">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="css/style.css?v=1796434047">
+<link rel="stylesheet" href="css/style.css?v=1797454700">
 </head>
 <body>
 <nav class="site-nav" aria-label="Main"><div class="nav-bar"><span class="nav-here">Learn</span><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button></div><ul id="main-menu"><li><a href="index.html">Home</a></li><li><a href="about.html">About me</a></li><li><a href="research.html">My Research</a></li><li><a href="blog.html">Blog</a></li><li><a href="learn.html" aria-current="page">Learn</a></li><li><a href="work.html" class="cta">Want to work with me?</a></li></ul></nav>
@@ -35,7 +35,7 @@
 </section>
 <section class="section epi101" style="padding-top:8px" aria-label="Epidemiology 101 practice problems">
 <a class="epi-card" href="epidemiology-101.html">
-<span class="epi-card-img"><img src="images/blog/epi101-cover.jpg?v=1796434047" alt="" width="1456" height="819" loading="lazy"></span>
+<span class="epi-card-img"><img src="images/blog/epi101-cover.jpg?v=1797454700" alt="" width="1456" height="819" loading="lazy"></span>
 <span class="epi-card-txt"><span class="pill pill-t3">Practice problems</span><strong>Epidemiology 101</strong><span>26 short problems on the core calculations in epidemiology, from incidence and prevalence to odds ratios and predictive values. Each one has a worked answer.</span><span class="epi-card-go">Start practising <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
 </a>
 </section>
@@ -63,6 +63,10 @@
 <script>
 (function(){var b=document.querySelector('.menu-toggle'),n=document.querySelector('.site-nav');
 if(b){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});}})();
+(function(){var h=document.querySelector('.hero')?0.45:0.3;if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var els=document.querySelectorAll('main>.wrap>section:not(:first-child),footer.contact');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px 15% 0px'});
+var k=0;els.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight){el.classList.add('rv-now');el.style.animationDelay=(h+0.1*k++)+'s';}else{el.classList.add('rv');io.observe(el);}});})();
 </script>
 </body>
 </html>
